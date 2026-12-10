@@ -1,5 +1,8 @@
 // Fetching product catalog, user reviews, and a sales report.
 
+// Import custom error classes
+import { NetworkError, DataError } from "./customErrors.js"
+
 //Product Interface
 interface Product {
     id: number,
@@ -48,7 +51,7 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
             if (Math.random() < 0.8) {
                 resolve(productsList);
             } else {
-                reject(new Error("Failed to fetch product catalog"));
+                reject(new NetworkError("Failed to fetch product catalog"));
             }
         }, 1000);
     });
@@ -64,12 +67,12 @@ export const fetchProductReviews = (productId: number): Promise<string[]> => {
                 if (product) {
                     resolve(product.reviews);
                 } else {
-                    reject(new Error(
-                        `Product ID ${productId} not found`
+                    reject(new DataError(
+                        `\nProduct ID ${productId} not found`
                     ));
                 }
             } else {
-                reject(new Error(`Failed to fetch reviews for product ID ${productId}`))
+                reject(new NetworkError(`Failed to fetch reviews for product ID ${productId}`))
             }
         }, 1500);
     });
@@ -82,7 +85,7 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
             if (Math.random() < 0.8) {
                 resolve(salesReport)
             } else {
-                reject(new Error("Failed to fetch sales report"))
+                reject(new NetworkError("Failed to fetch sales report"))
             }
         }, 1000);
     });
