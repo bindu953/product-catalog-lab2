@@ -61,7 +61,7 @@ Instead of immediately returning a failure, retrying gives
 the request another opportunity to succeed and improves
 application reliability.
 
-In my implementation, I used `Math.random()` to simulate an
+In my current implementation, I used `Math.random()` to simulate an
 80% chance of network success and a 20% chance of network
 failure for each API request.
 
