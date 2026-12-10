@@ -2,8 +2,8 @@
 
 ## Project Overview
 
-This project simulates an e-commerce dashboard that fetches product
-catalog information, product reviews, and sales reports using
+This project fetches product
+catalog information, product reviews, and sales reports simulating
 asynchronous API calls.
 
 The application uses TypeScript Promises, Promise chaining, and
