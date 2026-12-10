@@ -1,4 +1,4 @@
-//e-commerce dashboard that fetches data from various APIs, including a product catalog, user reviews, and a sales report.
+// Fetching product catalog, user reviews, and a sales report.
 
 //Product Interface
 interface Product {
@@ -7,11 +7,6 @@ interface Product {
     price: number,
     reviews: string[]
 }
-
-// ProductWithReviews interface containing reviews
-// interface ProductWithReviews extends Product {
-//     reviews: string[];
-// }
 
 //SalesReport interface contaning SalesReport
 interface SalesReport {
@@ -46,7 +41,7 @@ const salesReport: SalesReport = {
 
 
 
-// fetchProductInformation (Get Product information)
+// fetchProductInformation (Get Product List)
 export const fetchProductCatalog = (): Promise<Product[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -59,15 +54,7 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
     });
 };
 
-// fetchProductReviews(productId: number): Simulates fetching reviews for a product.
-
-// Resolve the Promise with an array of reviews after a 1.5-second delay.
-// Reject the Promise randomly with an error message, e.g., "Failed to fetch reviews for product ID ${productId}".
-// fetchSalesReport(): Simulates fetching a sales report with totalSales, unitsSold, and averagePrice.
-
-// Resolve the Promise with a mock sales report after a 1-second delay.
-// Reject randomly with an error message, e.g., "Failed to fetch sales report".
-
+//fetch the reviews using fetchProductReviews(productId)
 export const fetchProductReviews = (productId: number): Promise<string[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -88,15 +75,16 @@ export const fetchProductReviews = (productId: number): Promise<string[]> => {
     });
 };
 
+//retrieve the sales report using fetchSalesReport()
 export const fetchSalesReport = (): Promise<SalesReport> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-           // if (Math.random() < 0.8) {
+            if (Math.random() < 0.8) {
                 resolve(salesReport)
-            //} else {
-               // reject(new Error("Failed to fetch sales report"))
-            //}
-        }, 1500);
+            } else {
+                reject(new Error("Failed to fetch sales report"))
+            }
+        }, 1000);
     });
 };
 
