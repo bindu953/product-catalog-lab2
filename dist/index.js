@@ -16,7 +16,7 @@ fetchProductCatalog()
 })
     .then((reviews) => {
     console.log("\nSuccessfully fetched the reviews of Product");
-    console.log("Prodcus Reviews: ", reviews);
+    console.log("Prodcut Reviews: ", reviews);
     // Fetch sales report
     return fetchSalesReport();
 })

@@ -2,7 +2,6 @@ interface Product {
     id: number;
     name: string;
     price: number;
-    reviews: string[];
 }
 interface SalesReport {
     totalSales: number;

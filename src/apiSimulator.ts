@@ -7,7 +7,12 @@ import { NetworkError, DataError } from "./customErrors.js"
 interface Product {
     id: number,
     name: string,
-    price: number,
+    price: number
+}
+
+// Product Reviews Interface
+interface ProductWithReviews {
+    productId: number,
     reviews: string[]
 }
 
@@ -24,13 +29,23 @@ const productsList: Product[] = [
     {
         id: 1,
         name: "Laptop",
-        price: 1500,
-        reviews: ["Good Product", "Nice Display Screen"]
+        price: 1500        
     },
     {
         id: 2,
         name: "HeadPhones",
-        price: 80,
+        price: 80
+    }
+]
+
+// Mock product reviews
+const productReviewsList: ProductWithReviews[] = [
+    {
+        productId: 1,
+        reviews: ["Good Product", "Nice Display Screen"]
+    },
+    {
+        productId: 2,
         reviews: ["Great Sound", "Excellent price"]
     }
 ]
@@ -62,10 +77,11 @@ export const fetchProductReviews = (productId: number): Promise<string[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (Math.random() < 0.8) {
-                const product = productsList.find(
-                    product => product.id === productId)
-                if (product) {
-                    resolve(product.reviews);
+                const productReview = productReviewsList.find(
+                    product => product.productId === productId
+                )
+                if (productReview) {
+                    resolve(productReview.reviews);
                 } else {
                     reject(new DataError(
                         `\nProduct ID ${productId} not found`
